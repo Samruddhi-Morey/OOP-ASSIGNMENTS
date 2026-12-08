@@ -1,0 +1,20 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main()
+{
+    ofstream fout("student.txt");
+    fout << "101 Rahul 85";
+    fout.close();
+
+    ifstream fin("student.txt");
+    string name;
+    int id, marks;
+
+    fin >> id >> name >> marks;
+    cout << id << " " << name << " " << marks;
+
+    fin.close();
+    return 0;
+}
