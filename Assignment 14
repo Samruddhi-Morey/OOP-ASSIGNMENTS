@@ -1,0 +1,55 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+class Employee
+{
+public:
+    int id;
+    string name;
+    float salary;
+
+    void addEmployee()
+    {
+        ofstream file("employee.txt", ios::app);
+
+        cout << "Enter Employee ID: ";
+        cin >> id;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Salary: ";
+        cin >> salary;
+
+        file << id << " " << name << " " << salary << endl;
+
+        file.close();
+
+        cout << "Employee record saved!";
+    }
+
+    void displayEmployee()
+    {
+        ifstream file("employee.txt");
+
+        cout << "\nEmployee Records:\n";
+
+        while (file >> id >> name >> salary)
+        {
+            cout << id << " " << name << " " << salary << endl;
+        }
+
+        file.close();
+    }
+};
+
+int main()
+{
+    Employee e;
+
+    e.addEmployee();
+    e.displayEmployee();
+
+    return 0;
+}
