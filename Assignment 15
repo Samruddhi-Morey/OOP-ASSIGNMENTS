@@ -1,0 +1,40 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main()
+{
+    string text;
+
+    // Create a file and write data
+    ofstream file1("document.txt", ios::out);
+
+    cout << "Enter document text: ";
+    getline(cin, text);
+
+    file1 << text;
+    file1.close();
+
+    // Add new data to the file
+    ofstream file2("document.txt", ios::app);
+
+    cout << "Enter text to add: ";
+    getline(cin, text);
+
+    file2 << endl << text;
+    file2.close();
+
+    // Read the file
+    ifstream file3("document.txt");
+
+    cout << "\nDocument Content:\n";
+
+    while (getline(file3, text))
+    {
+        cout << text << endl;
+    }
+
+    file3.close();
+
+    return 0;
+}
